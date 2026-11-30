@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-11-30 14:00 KST",
-  "total": 327,
-  "active_total": 49,
-  "new_count": 8,
-  "expired_count": 278,
-  "preschool_count": 17,
+  "generated_at": "2026-11-30 17:16 KST",
+  "total": 370,
+  "active_total": 67,
+  "new_count": 16,
+  "expired_count": 303,
+  "preschool_count": 25,
   "infant_count": 0,
-  "elementary_count": 16,
+  "elementary_count": 26,
   "family_count": 2,
   "all_age_count": 16,
-  "apply_count": 23,
-  "ready_count": 22,
-  "weekend_count": 18,
-  "weekday_count": 30,
+  "apply_count": 42,
+  "ready_count": 21,
+  "weekend_count": 22,
+  "weekday_count": 43,
   "library_stats": [
     {
       "region": "성남",
       "library_name": "성남위례도서관",
-      "total_count": 7,
-      "active_count": 2,
-      "new_count": 0,
-      "apply_count": 2,
+      "total_count": 10,
+      "active_count": 3,
+      "new_count": 3,
+      "apply_count": 3,
       "ready_count": 0,
       "preschool_count": 1,
       "weekend_count": 1
@@ -93,6 +93,17 @@
     },
     {
       "region": "송파",
+      "library_name": "뮤직스튜디오",
+      "total_count": 4,
+      "active_count": 2,
+      "new_count": 2,
+      "apply_count": 0,
+      "ready_count": 2,
+      "preschool_count": 2,
+      "weekend_count": 0
+    },
+    {
+      "region": "송파",
       "library_name": "석촌호수 아뜰리에",
       "total_count": 1,
       "active_count": 1,
@@ -161,6 +172,17 @@
       "region": "송파",
       "library_name": "송파런 영어캠프",
       "total_count": 8,
+      "active_count": 8,
+      "new_count": 0,
+      "apply_count": 8,
+      "ready_count": 0,
+      "preschool_count": 0,
+      "weekend_count": 0
+    },
+    {
+      "region": "송파",
+      "library_name": "송파런 헤드센터",
+      "total_count": 29,
       "active_count": 0,
       "new_count": 0,
       "apply_count": 0,
@@ -204,13 +226,13 @@
     {
       "region": "송파",
       "library_name": "송파어린이문화회관",
-      "total_count": 23,
-      "active_count": 3,
+      "total_count": 24,
+      "active_count": 6,
       "new_count": 0,
-      "apply_count": 2,
+      "apply_count": 5,
       "ready_count": 1,
-      "preschool_count": 3,
-      "weekend_count": 0
+      "preschool_count": 6,
+      "weekend_count": 2
     },
     {
       "region": "송파",
@@ -233,6 +255,17 @@
       "ready_count": 2,
       "preschool_count": 1,
       "weekend_count": 1
+    },
+    {
+      "region": "송파",
+      "library_name": "송파진로체험지원센터",
+      "total_count": 6,
+      "active_count": 3,
+      "new_count": 3,
+      "apply_count": 3,
+      "ready_count": 0,
+      "preschool_count": 3,
+      "weekend_count": 2
     },
     {
       "region": "송파",
@@ -260,10 +293,10 @@
       "region": "송파",
       "library_name": "위례교육센터(영어캠프)",
       "total_count": 4,
-      "active_count": 3,
+      "active_count": 4,
       "new_count": 0,
-      "apply_count": 0,
-      "ready_count": 3,
+      "apply_count": 4,
+      "ready_count": 0,
       "preschool_count": 0,
       "weekend_count": 0
     },
@@ -338,8 +371,8 @@
     {
       "source": "EXPERIENCE",
       "library_name": "송파어린이문화회관 (체험관 및 영유아 문화공간)",
-      "last_attempt_at": "2026-11-30 14:00:14",
-      "last_success_at": "2026-11-30 14:00:14",
+      "last_attempt_at": "2026-11-30 17:16:17",
+      "last_success_at": "2026-11-30 17:16:17",
       "status": "OK",
       "item_count": 29,
       "error_message": null
@@ -347,8 +380,8 @@
     {
       "source": "HANAM",
       "library_name": "하남시립 위례도서관",
-      "last_attempt_at": "2026-11-30 14:00:14",
-      "last_success_at": "2026-11-30 14:00:14",
+      "last_attempt_at": "2026-11-30 17:16:17",
+      "last_success_at": "2026-11-30 17:16:17",
       "status": "OK",
       "item_count": 1,
       "error_message": ""
@@ -356,8 +389,8 @@
     {
       "source": "SEONGNAM",
       "library_name": "성남시립 위례도서관",
-      "last_attempt_at": "2026-11-30 14:00:14",
-      "last_success_at": "2026-11-30 14:00:14",
+      "last_attempt_at": "2026-11-30 17:16:17",
+      "last_success_at": "2026-11-30 17:16:17",
       "status": "OK",
       "item_count": 3,
       "error_message": ""
@@ -365,8 +398,8 @@
     {
       "source": "SONGPA",
       "library_name": "송파구 통합도서관(송파위례, 글마루, 어린이 등)",
-      "last_attempt_at": "2026-11-30 14:00:14",
-      "last_success_at": "2026-11-30 14:00:14",
+      "last_attempt_at": "2026-11-30 17:16:17",
+      "last_success_at": "2026-11-30 17:16:17",
       "status": "OK",
       "item_count": 243,
       "error_message": ""
@@ -374,10 +407,10 @@
     {
       "source": "SONGPA_LEARN",
       "library_name": "송파런 (원어민캠프 및 자치회관 강좌)",
-      "last_attempt_at": "2026-11-30 14:00:14",
-      "last_success_at": "2026-11-30 14:00:14",
+      "last_attempt_at": "2026-11-30 17:16:17",
+      "last_success_at": "2026-11-30 17:16:17",
       "status": "OK",
-      "item_count": 17,
+      "item_count": 65,
       "error_message": ""
     }
   ],
@@ -388,7 +421,7 @@
       "error": ""
     },
     "songpa_learn": {
-      "count": 17,
+      "count": 65,
       "status": "OK",
       "error": ""
     },
@@ -407,7 +440,7 @@
       "status": "OK",
       "error": null
     },
-    "total": 293
+    "total": 341
   },
   "restored_sources": []
 }
