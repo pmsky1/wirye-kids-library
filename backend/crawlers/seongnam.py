@@ -1,3 +1,4 @@
+import hashlib
 import httpx
 from bs4 import BeautifulSoup
 import re
@@ -278,14 +279,30 @@ async def fetch_seongnam_programs() -> Tuple[List[Program], str, str]:
             status = "WARNING"
             error_msg = f"성남 공지사항 파싱 실패: {e}"
 
-        # 2. 캘린더 기반 수집
+        # 2. 캘린더 기반 수집 (당월 + 익월)
         try:
             cal_url = f"{BASE_URL}/wr/menu/4101478/program/30012/calendar.do"
-            cal_res = await client.get(cal_url, headers=headers)
-            if cal_res.status_code == 200:
+            now_dt = datetime.now()
+            next_year = now_dt.year + (1 if now_dt.month == 12 else 0)
+            next_month = 1 if now_dt.month == 12 else now_dt.month + 1
+            cal_responses = [await client.get(cal_url, headers=headers)]
+            try:
+                cal_responses.append(
+                    await client.post(
+                        cal_url,
+                        data={"searchMonth": f"{next_year:04d}-{next_month:02d}"},
+                        headers=headers,
+                    )
+                )
+            except Exception:
+                pass
+
+            seen_titles = {p.title for p in programs}
+            for cal_res in cal_responses:
+                if cal_res.status_code != 200:
+                    continue
                 soup = BeautifulSoup(cal_res.text, "html.parser")
                 cal_links = soup.find_all("a", href=lambda h: h and "bbsPostDetail.do" in h)
-                seen_titles = {p.title for p in programs}
 
                 for a in cal_links:
                     item_title = a.text.strip()
@@ -304,10 +321,11 @@ async def fetch_seongnam_programs() -> Tuple[List[Program], str, str]:
                     cal_day_type, cal_day_label = classify_day_type("화~토" if "동화나라" in item_title else "", None, None, item_title)
                     href = a.get("href", "")
 
-                    post_id = "cal_" + re.sub(r"\W+", "_", item_title)
+                    title_hash = hashlib.md5(item_title.encode("utf-8")).hexdigest()[:6]
+                    post_id = f"cal_{title_hash}"
                     idx_match = re.search(r"postIdx=(\d+)", href)
                     if idx_match:
-                        post_id = f"seongnam_cal_{idx_match.group(1)}"
+                        post_id = f"seongnam_cal_{idx_match.group(1)}_{title_hash}"
 
                     found_any = True
                     programs.append(Program(

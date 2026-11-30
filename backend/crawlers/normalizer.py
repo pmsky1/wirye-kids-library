@@ -29,7 +29,7 @@ def is_kids_program(raw_target: str, title: str = "") -> bool:
     # 2. 명백한 비어린이(성인/시니어/청소년 이상) 배제 키워드
     exclude_keywords = [
         r'시니어', r'어르신', r'노인', r'6[0-9]세\s*이상', r'실버',
-        r'청소년\s*이상', r'중고등', r'중학생', r'고등학생', r'1[4-9]세\s*이상',
+        r'청소년\s*이상', r'\(청소년\)', r'청소년\s*전용', r'^청소년$', r'중고등', r'중학생', r'고등학생', r'1[4-9]세\s*이상',
         r'성인', r'학부모', r'양육자', r'교사', r'일반\s*인', r'1인가구',
     ]
 
@@ -194,7 +194,7 @@ def check_is_expired(
     행사(교육) 일정이 오늘 이전에 완전히 끝난 강좌인지 판정합니다.
     행사 종료일이 오늘 이후인 경우, 접수가 마감되었더라도 현재 진행 중인 프로그램이므로 만료(is_expired) 처리하지 않습니다.
     """
-    now = datetime.now()
+    now = datetime.now(KST).replace(tzinfo=None)
     today = now.strftime("%Y-%m-%d")
     end_date = event_end or event_start
 
@@ -289,7 +289,7 @@ def determine_status(raw_status: str, apply_start: Optional[datetime] = None, ap
     접수 상태(APPLY, READY, WAIT, CLOSED) 판정
     날짜/시각 경과 여부를 텍스트 상태보다 우선 반영해, 접수기간이 지난 공고가 대기/접수중으로 남지 않도록 합니다.
     """
-    now = datetime.now()
+    now = datetime.now(KST).replace(tzinfo=None)
     raw = (raw_status or "").strip()
 
     # 1. 접수 마감 일시가 명백히 지난 경우 최우선 마감 처리
@@ -307,7 +307,7 @@ def determine_status(raw_status: str, apply_start: Optional[datetime] = None, ap
         return "WAIT"
     if any(k in raw for k in ["접수예정", "예정", "대기중"]):
         return "READY"
-    if any(k in raw for k in ["접수중", "신청중", "신청하기", "접수"]):
+    if any(k in raw for k in ["접수중", "신청중", "신청가능", "신청하기", "접수"]):
         return "APPLY"
 
     if apply_start and apply_end and apply_start <= now <= apply_end:

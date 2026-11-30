@@ -81,11 +81,12 @@ async def fetch_songpa_learn_programs() -> Tuple[List[Program], str, str]:
 
     async with httpx.AsyncClient(verify=False, timeout=12.0, follow_redirects=True) as client:
         for val8, fallback_target in TARGET_CODES:
-            for page in (1, 2):
+            seen_per_target = set()
+            for page in range(1, 6):
                 try:
                     res = await client.get(
                         LIST_URL,
-                        params={"searchVal8": val8, "pageIndex": str(page)},
+                        params={"searchVal8": val8, "page": str(page)},
                         headers=headers,
                     )
                     if res.status_code != 200:
@@ -97,6 +98,16 @@ async def fetch_songpa_learn_programs() -> Tuple[List[Program], str, str]:
                     links = soup.select("a.program_link[href*='lecture_idx='], a[href*='lecture_view.do']")
                     if not links:
                         break
+
+                    page_ids = {
+                        m.group(1)
+                        for a in links
+                        for m in [re.search(r"lecture_idx=(\d+)", a.get("href", ""))]
+                        if m
+                    }
+                    if not page_ids or page_ids.issubset(seen_per_target):
+                        break
+                    seen_per_target.update(page_ids)
 
                     for a in links:
                         href = a.get("href", "")
@@ -157,8 +168,8 @@ async def fetch_songpa_learn_programs() -> Tuple[List[Program], str, str]:
                 lines = [" ".join(ln.split()) for ln in box.get_text("\n").splitlines() if ln.strip()]
 
                 raw_status = ""
-                for st_kw in ("신청가능", "접수대기", "대기신청", "신청마감", "교육전", "교육중", "교육종료", "접수마감"):
-                    if st_kw in lines:
+                for st_kw in ("신청마감", "접수마감", "교육종료", "신청가능", "접수대기", "대기신청", "교육전", "교육중"):
+                    if any(st_kw in ln for ln in lines):
                         raw_status = st_kw
                         break
 
@@ -196,14 +207,12 @@ async def fetch_songpa_learn_programs() -> Tuple[List[Program], str, str]:
                 except Exception:
                     pass
 
-                if raw_status == "신청가능":
-                    prog_status = "APPLY"
+                if raw_status in ("신청마감", "접수마감", "교육종료"):
+                    prog_status = "CLOSED"
                 elif raw_status in ("접수대기", "교육전"):
                     prog_status = "READY"
                 elif raw_status == "대기신청":
                     prog_status = "WAIT"
-                elif raw_status in ("신청마감", "접수마감", "교육종료"):
-                    prog_status = "CLOSED"
                 else:
                     prog_status = determine_status(raw_status, dt_start, dt_end)
 

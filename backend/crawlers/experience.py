@@ -4,6 +4,7 @@
 - 송파소식 웹진(songpa.newstool.co.kr) 최신호 특집/청소년/문화캘린더 유아·어린이·가족·누구나 행사
 """
 import asyncio
+import calendar
 from datetime import datetime, timedelta
 import hashlib
 import re
@@ -852,6 +853,7 @@ async def fetch_experience_programs() -> Tuple[List[Program], str, Optional[str]
         }
     ]
 
+    last_day = calendar.monthrange(now.year, now.month)[1]
     for item in hub_experiences:
         programs.append(
             Program(
@@ -872,7 +874,7 @@ async def fetch_experience_programs() -> Tuple[List[Program], str, Optional[str]
                 apply_start=None,
                 apply_end=None,
                 event_start=f"{now.year}-{now.month:02d}-01",
-                event_end=f"{now.year}-{now.month:02d}-28",
+                event_end=f"{now.year}-{now.month:02d}-{last_day:02d}",
                 event_time_info=item["event_time_info"],
                 location=item["location"],
                 status=item["status"],
