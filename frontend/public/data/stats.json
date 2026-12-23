@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 21:30 KST",
+  "generated_at": "2026-12-24 08:00 KST",
   "total": 480,
   "active_total": 76,
   "new_count": 48,
@@ -437,8 +437,8 @@
     {
       "source": "EXPERIENCE",
       "library_name": "송파어린이문화회관 (체험관 및 영유아 문화공간)",
-      "last_attempt_at": "2026-12-23 21:30:30",
-      "last_success_at": "2026-12-23 21:30:30",
+      "last_attempt_at": "2026-12-24 08:00:16",
+      "last_success_at": "2026-12-24 08:00:16",
       "status": "OK",
       "item_count": 18,
       "error_message": null
@@ -446,8 +446,8 @@
     {
       "source": "HANAM",
       "library_name": "하남시립 위례도서관",
-      "last_attempt_at": "2026-12-23 21:30:30",
-      "last_success_at": "2026-12-23 21:30:30",
+      "last_attempt_at": "2026-12-24 08:00:16",
+      "last_success_at": "2026-12-24 08:00:16",
       "status": "OK",
       "item_count": 3,
       "error_message": ""
@@ -455,8 +455,8 @@
     {
       "source": "SEONGNAM",
       "library_name": "성남시립 위례도서관",
-      "last_attempt_at": "2026-12-23 21:30:30",
-      "last_success_at": "2026-12-23 21:30:30",
+      "last_attempt_at": "2026-12-24 08:00:16",
+      "last_success_at": "2026-12-24 08:00:16",
       "status": "OK",
       "item_count": 4,
       "error_message": ""
@@ -464,8 +464,8 @@
     {
       "source": "SONGPA",
       "library_name": "송파구 통합도서관(송파위례, 글마루, 어린이 등)",
-      "last_attempt_at": "2026-12-23 21:30:30",
-      "last_success_at": "2026-12-23 21:30:30",
+      "last_attempt_at": "2026-12-24 08:00:16",
+      "last_success_at": "2026-12-24 08:00:16",
       "status": "OK",
       "item_count": 245,
       "error_message": ""
@@ -473,8 +473,8 @@
     {
       "source": "SONGPA_LEARN",
       "library_name": "송파런 (원어민캠프 및 자치회관 강좌)",
-      "last_attempt_at": "2026-12-23 21:30:30",
-      "last_success_at": "2026-12-23 21:30:30",
+      "last_attempt_at": "2026-12-24 08:00:16",
+      "last_success_at": "2026-12-24 08:00:16",
       "status": "OK",
       "item_count": 64,
       "error_message": ""
