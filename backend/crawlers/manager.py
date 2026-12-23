@@ -22,7 +22,7 @@ async def run_all_crawlers() -> Dict[str, Any]:
 
     results = await asyncio.gather(
         _run_with_timeout(fetch_songpa_programs(), 45.0),
-        _run_with_timeout(fetch_songpa_learn_programs(), 45.0),
+        _run_with_timeout(fetch_songpa_learn_programs(), 60.0),
         _run_with_timeout(fetch_hanam_programs(), 30.0),
         _run_with_timeout(fetch_seongnam_programs(), 30.0),
         _run_with_timeout(fetch_experience_programs(), 45.0),
@@ -43,9 +43,11 @@ async def run_all_crawlers() -> Dict[str, Any]:
     for i, (source_key, lib_name) in enumerate(sources):
         res = results[i]
         if isinstance(res, Exception):
-            print(f"[Crawler Manager] {source_key} crashed with exception: {res}")
-            record_crawler_log(source_key, lib_name, "ERROR", 0, str(res))
-            summary[source_key.lower()] = {"count": 0, "status": "ERROR", "error": str(res)}
+            err_detail = str(res).strip()
+            err_msg = f"{type(res).__name__}: {err_detail}" if err_detail else type(res).__name__
+            print(f"[Crawler Manager] {source_key} crashed with exception: {err_msg}")
+            record_crawler_log(source_key, lib_name, "ERROR", 0, err_msg)
+            summary[source_key.lower()] = {"count": 0, "status": "ERROR", "error": err_msg}
         else:
             progs, status, err_msg = res
             print(f"[Crawler Manager] {source_key} finished: {len(progs)} items, status={status}")

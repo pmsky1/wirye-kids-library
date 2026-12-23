@@ -2,6 +2,7 @@
 송파구청 교육포털 '송파런'(www.songpa.go.kr/learn/) 유아/어린이/가족 강좌 크롤러
 - 송파구 원어민 영어캠프(위례교육센터 포함), 송파런 교육센터, 송파진로체험지원센터, 자치회관 어린이 강좌 수집
 """
+import asyncio
 from datetime import datetime
 import re
 from typing import Dict, List, Optional, Tuple
@@ -158,11 +159,14 @@ async def fetch_songpa_learn_programs() -> Tuple[List[Program], str, str]:
                     status = "WARNING"
                     error_msg = f"송파런 목록 수집 실패: {exc}"
 
-        for lec_idx, item in candidates.items():
+        sem = asyncio.Semaphore(8)
+
+        async def _fetch_detail(lec_idx: str, item: Dict) -> Optional[Program]:
             try:
-                det_res = await client.get(item["detail_url"], headers=headers)
+                async with sem:
+                    det_res = await client.get(item["detail_url"], headers=headers)
                 if det_res.status_code != 200:
-                    continue
+                    return None
                 ds = BeautifulSoup(det_res.text, "html.parser")
                 box = ds.select_one("#contents, .sub_con, main") or ds.body
                 lines = [" ".join(ln.split()) for ln in box.get_text("\n").splitlines() if ln.strip()]
@@ -186,10 +190,10 @@ async def fetch_songpa_learn_programs() -> Tuple[List[Program], str, str]:
                 title = item["title"]
 
                 if not is_kids_program(target_raw, title):
-                    continue
+                    return None
                 target_age_group, target_label = classify_target_age(target_raw, title)
                 if target_age_group == "EXCLUDE":
-                    continue
+                    return None
 
                 apply_start = item["apply_start"]
                 apply_end = item["apply_end"]
@@ -220,7 +224,7 @@ async def fetch_songpa_learn_programs() -> Tuple[List[Program], str, str]:
                 day_type, day_label = classify_day_type(event_time_info, event_start, event_end, title)
                 is_expired = check_is_expired(event_start, event_end, apply_start, apply_end, prog_status, title=title)
                 if is_expired and prog_status == "CLOSED":
-                    continue
+                    return None
                 is_new = check_is_new(apply_start, prog_status, title, is_expired)
 
                 org_name = _friendly_org_name(meta.get("교육기관") or item["org_raw"], title)
@@ -235,35 +239,38 @@ async def fetch_songpa_learn_programs() -> Tuple[List[Program], str, str]:
                     "CLOSED": "마감",
                 }
 
-                programs.append(
-                    Program(
-                        id=f"songpa_learn_{lec_idx}",
-                        source="SONGPA_LEARN",
-                        library_name=org_name,
-                        region="송파",
-                        title=title,
-                        target_age_group=target_age_group,
-                        target_label=target_label,
-                        target_raw=target_raw,
-                        day_type=day_type,
-                        day_label=day_label,
-                        is_new=is_new,
-                        is_expired=is_expired,
-                        fee=fee,
-                        capacity=capacity,
-                        apply_start=f"{apply_start} 10:00" if apply_start else None,
-                        apply_end=f"{apply_end} 18:00" if apply_end else None,
-                        event_start=event_start,
-                        event_end=event_end,
-                        event_time_info=event_time_info,
-                        location=location,
-                        status=prog_status,
-                        status_label=status_labels.get(prog_status, "접수중"),
-                        detail_url=item["detail_url"],
-                        apply_url=item["detail_url"],
-                    )
+                return Program(
+                    id=f"songpa_learn_{lec_idx}",
+                    source="SONGPA_LEARN",
+                    library_name=org_name,
+                    region="송파",
+                    title=title,
+                    target_age_group=target_age_group,
+                    target_label=target_label,
+                    target_raw=target_raw,
+                    day_type=day_type,
+                    day_label=day_label,
+                    is_new=is_new,
+                    is_expired=is_expired,
+                    fee=fee,
+                    capacity=capacity,
+                    apply_start=f"{apply_start} 10:00" if apply_start else None,
+                    apply_end=f"{apply_end} 18:00" if apply_end else None,
+                    event_start=event_start,
+                    event_end=event_end,
+                    event_time_info=event_time_info,
+                    location=location,
+                    status=prog_status,
+                    status_label=status_labels.get(prog_status, "접수중"),
+                    detail_url=item["detail_url"],
+                    apply_url=item["detail_url"],
                 )
             except Exception:
-                continue
+                return None
+
+        detail_results = await asyncio.gather(
+            *(_fetch_detail(lec_idx, item) for lec_idx, item in candidates.items())
+        )
+        programs = [p for p in detail_results if p is not None]
 
     return programs, status, error_msg

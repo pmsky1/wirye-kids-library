@@ -398,10 +398,12 @@ export default function Home() {
     };
 
     return list.sort((a, b) => {
+      // 모든 정렬 모드에서 하루짜리 단일 행사를 우선 배치하고, 장기(다일/상시) 일정은 항상 아래로 배치
+      const periodDiff = Number(isPeriodProgram(a)) - Number(isPeriodProgram(b));
+      if (periodDiff !== 0) return periodDiff;
+
       // 1. 날짜별 사용자 선택 정렬 (행사일순 / 접수일순)
       if (sortBy === "event_date") {
-        const periodDiff = Number(isPeriodProgram(a)) - Number(isPeriodProgram(b));
-        if (periodDiff !== 0) return sortOrder === "asc" ? periodDiff : -periodDiff;
         const dateA = a.event_start || "9999-99-99";
         const dateB = b.event_start || "9999-99-99";
         if (dateA !== dateB) {
@@ -423,14 +425,10 @@ export default function Home() {
         return wA - wB;
       }
 
-      // 2. 기본 추천 정렬 (접수중/예정 우선 -> 단일일 우선/일정기간 후순위 -> 2일 신규 -> 주말 -> 행사일/접수일순)
+      // 2. 기본 추천 정렬 (단일일 우선/일정기간 후순위 -> 접수중/예정 우선 -> 2일 신규 -> 주말 -> 행사일/접수일순)
       const wA = getStatusWeight(a.status);
       const wB = getStatusWeight(b.status);
       if (wA !== wB) return wA - wB;
-
-      // 일정 기간(장기 강좌, 전시, 방학 특강 등)은 단일 행사일 아래에 배치
-      const periodDiff = Number(isPeriodProgram(a)) - Number(isPeriodProgram(b));
-      if (periodDiff !== 0) return periodDiff;
 
       // 신규 업데이트 등록 강좌 우선
       const newA = a.is_new ? 1 : 0;

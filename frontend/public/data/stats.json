@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-23 21:27 KST",
-  "total": 474,
-  "active_total": 82,
-  "new_count": 54,
-  "expired_count": 392,
-  "preschool_count": 62,
+  "generated_at": "2026-12-23 21:30 KST",
+  "total": 480,
+  "active_total": 76,
+  "new_count": 48,
+  "expired_count": 404,
+  "preschool_count": 51,
   "infant_count": 2,
-  "elementary_count": 10,
+  "elementary_count": 15,
   "family_count": 0,
   "all_age_count": 8,
-  "apply_count": 60,
-  "ready_count": 15,
-  "weekend_count": 21,
-  "weekday_count": 58,
+  "apply_count": 62,
+  "ready_count": 2,
+  "weekend_count": 19,
+  "weekday_count": 54,
   "library_stats": [
     {
       "region": "성남",
@@ -193,11 +193,11 @@
     {
       "region": "송파",
       "library_name": "송파구 진학학습지원센터",
-      "total_count": 1,
-      "active_count": 1,
-      "new_count": 1,
-      "apply_count": 0,
-      "ready_count": 1,
+      "total_count": 7,
+      "active_count": 6,
+      "new_count": 6,
+      "apply_count": 5,
+      "ready_count": 0,
       "preschool_count": 1,
       "weekend_count": 0
     },
@@ -227,11 +227,11 @@
       "region": "송파",
       "library_name": "송파런 헤드센터",
       "total_count": 67,
-      "active_count": 37,
-      "new_count": 37,
-      "apply_count": 33,
+      "active_count": 31,
+      "new_count": 31,
+      "apply_count": 25,
       "ready_count": 0,
-      "preschool_count": 37,
+      "preschool_count": 31,
       "weekend_count": 8
     },
     {
@@ -304,12 +304,12 @@
       "region": "송파",
       "library_name": "송파진로체험지원센터",
       "total_count": 18,
-      "active_count": 12,
-      "new_count": 12,
-      "apply_count": 0,
-      "ready_count": 12,
-      "preschool_count": 12,
-      "weekend_count": 4
+      "active_count": 7,
+      "new_count": 7,
+      "apply_count": 5,
+      "ready_count": 0,
+      "preschool_count": 7,
+      "weekend_count": 2
     },
     {
       "region": "송파",
@@ -437,8 +437,8 @@
     {
       "source": "EXPERIENCE",
       "library_name": "송파어린이문화회관 (체험관 및 영유아 문화공간)",
-      "last_attempt_at": "2026-12-23 21:27:13",
-      "last_success_at": "2026-12-23 21:27:13",
+      "last_attempt_at": "2026-12-23 21:30:30",
+      "last_success_at": "2026-12-23 21:30:30",
       "status": "OK",
       "item_count": 18,
       "error_message": null
@@ -446,8 +446,8 @@
     {
       "source": "HANAM",
       "library_name": "하남시립 위례도서관",
-      "last_attempt_at": "2026-12-23 21:27:13",
-      "last_success_at": "2026-12-23 21:27:13",
+      "last_attempt_at": "2026-12-23 21:30:30",
+      "last_success_at": "2026-12-23 21:30:30",
       "status": "OK",
       "item_count": 3,
       "error_message": ""
@@ -455,8 +455,8 @@
     {
       "source": "SEONGNAM",
       "library_name": "성남시립 위례도서관",
-      "last_attempt_at": "2026-12-23 21:27:13",
-      "last_success_at": "2026-12-23 21:27:13",
+      "last_attempt_at": "2026-12-23 21:30:30",
+      "last_success_at": "2026-12-23 21:30:30",
       "status": "OK",
       "item_count": 4,
       "error_message": ""
@@ -464,8 +464,8 @@
     {
       "source": "SONGPA",
       "library_name": "송파구 통합도서관(송파위례, 글마루, 어린이 등)",
-      "last_attempt_at": "2026-12-23 21:27:13",
-      "last_success_at": "2026-12-23 21:27:13",
+      "last_attempt_at": "2026-12-23 21:30:30",
+      "last_success_at": "2026-12-23 21:30:30",
       "status": "OK",
       "item_count": 245,
       "error_message": ""
@@ -473,10 +473,10 @@
     {
       "source": "SONGPA_LEARN",
       "library_name": "송파런 (원어민캠프 및 자치회관 강좌)",
-      "last_attempt_at": "2026-12-23 21:27:13",
-      "last_success_at": "2026-12-21 14:00:13",
-      "status": "ERROR",
-      "item_count": 0,
+      "last_attempt_at": "2026-12-23 21:30:30",
+      "last_success_at": "2026-12-23 21:30:30",
+      "status": "OK",
+      "item_count": 64,
       "error_message": ""
     }
   ],
@@ -487,8 +487,8 @@
       "error": ""
     },
     "songpa_learn": {
-      "count": 0,
-      "status": "ERROR",
+      "count": 64,
+      "status": "OK",
       "error": ""
     },
     "hanam": {
@@ -506,7 +506,7 @@
       "status": "OK",
       "error": null
     },
-    "total": 270
+    "total": 334
   },
   "restored_sources": []
 }
